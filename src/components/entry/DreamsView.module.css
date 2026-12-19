@@ -1,0 +1,45 @@
+.dreams {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.composer {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background: linear-gradient(160deg, var(--surface), var(--second-soft));
+}
+
+.patterns {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.patterns h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.2rem;
+}
+
+.patterns ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.patterns li {
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--second-soft);
+  color: var(--ink);
+  font-family: var(--font-story);
+}
+
+.patterns li span {
+  color: var(--second);
+  font-size: 0.8rem;
+}

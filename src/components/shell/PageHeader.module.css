@@ -1,0 +1,26 @@
+.header {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  justify-self: start;
+  margin-bottom: 0.5rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.title {
+  font-size: clamp(1.8rem, 6vw, 2.4rem);
+}
+
+.intro {
+  color: var(--ink-soft);
+  font-family: var(--font-story);
+  font-size: 1.05rem;
+}

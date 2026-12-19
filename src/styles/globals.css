@@ -1,0 +1,305 @@
+/*
+ * Story design system
+ *
+ * Three journal templates, chosen at sign-up and changeable in settings:
+ *   bloom  - tender and hopeful: dawn light, rose and lavender, soft round shapes
+ *   harbor - grounded and steady: evening sea, deep blue and brass, firm shapes
+ *   linen  - calm and neutral: warm paper, amber and sage
+ *
+ * Each template only sets tokens. Components use tokens, never raw colors.
+ * The time of day (data-daypart on <body>) tints the ambient background so the
+ * app feels like morning in the morning and like a quiet lamp at night.
+ */
+
+:root,
+[data-theme='linen'] {
+  --bg: #f7f3ea;
+  --bg-deep: #efe8d9;
+  --surface: #fffdf8;
+  --surface-2: #f9f4ea;
+  --ink: #2d2a26;
+  --ink-soft: #5c564d;
+  --muted: #8b8377;
+  --line: #e6dccb;
+  --accent: #b5793b;
+  --accent-ink: #ffffff;
+  --accent-soft: #f3e3cf;
+  --second: #5f7f6b;
+  --second-soft: #e1ebe3;
+  --danger: #b4483c;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-story: 'Lora', Georgia, serif;
+  --font-ui: 'Work Sans', system-ui, sans-serif;
+  --display-style: normal;
+  --display-weight: 600;
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgb(45 42 38 / 6%), 0 8px 24px rgb(45 42 38 / 6%);
+
+  --ambient-morning: radial-gradient(120% 80% at 80% 0%, #fbe7c6 0%, transparent 60%);
+  --ambient-afternoon: radial-gradient(120% 80% at 50% 0%, #f6ecd6 0%, transparent 60%);
+  --ambient-evening: radial-gradient(120% 80% at 20% 0%, #f1d6bd 0%, transparent 65%);
+  --ambient-night: radial-gradient(120% 80% at 50% 0%, #e4dccb 0%, transparent 70%);
+}
+
+[data-theme='bloom'] {
+  --bg: #fbf4f2;
+  --bg-deep: #f5e6e6;
+  --surface: #fffcfb;
+  --surface-2: #fcf0f0;
+  --ink: #3b2a33;
+  --ink-soft: #634b57;
+  --muted: #9a8290;
+  --line: #f0dbe0;
+  --accent: #c25f7a;
+  --accent-ink: #ffffff;
+  --accent-soft: #f8dfe6;
+  --second: #8f74bd;
+  --second-soft: #ebe3f6;
+  --danger: #b4483c;
+
+  --display-style: italic;
+  --display-weight: 500;
+
+  --radius: 24px;
+  --radius-sm: 14px;
+  --shadow: 0 1px 2px rgb(120 60 80 / 6%), 0 10px 30px rgb(194 95 122 / 10%);
+
+  --ambient-morning: radial-gradient(120% 80% at 85% 0%, #ffd9cf 0%, transparent 60%),
+    radial-gradient(90% 60% at 0% 10%, #efe1fb 0%, transparent 60%);
+  --ambient-afternoon: radial-gradient(120% 80% at 50% 0%, #fbe3e6 0%, transparent 60%);
+  --ambient-evening: radial-gradient(120% 80% at 15% 0%, #f7cfd8 0%, transparent 60%),
+    radial-gradient(90% 60% at 100% 10%, #e3d6f5 0%, transparent 60%);
+  --ambient-night: radial-gradient(120% 80% at 50% 0%, #e6dcf3 0%, transparent 70%);
+}
+
+[data-theme='harbor'] {
+  --bg: #f1f0eb;
+  --bg-deep: #e4e5e1;
+  --surface: #fcfcfa;
+  --surface-2: #f2f3f1;
+  --ink: #1e2a36;
+  --ink-soft: #3f4d5b;
+  --muted: #6e7a86;
+  --line: #d9dde0;
+  --accent: #2f5d7c;
+  --accent-ink: #ffffff;
+  --accent-soft: #dce7ef;
+  --second: #b0823c;
+  --second-soft: #f1e6d3;
+  --danger: #a8433a;
+
+  --display-style: normal;
+  --display-weight: 700;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgb(30 42 54 / 8%), 0 8px 24px rgb(30 42 54 / 8%);
+
+  --ambient-morning: radial-gradient(120% 80% at 80% 0%, #dbe7ef 0%, transparent 60%);
+  --ambient-afternoon: radial-gradient(120% 80% at 50% 0%, #e3e9ec 0%, transparent 60%);
+  --ambient-evening: radial-gradient(120% 80% at 20% 0%, #f0dcc0 0%, transparent 55%),
+    radial-gradient(90% 60% at 100% 0%, #d3dfe9 0%, transparent 60%);
+  --ambient-night: radial-gradient(120% 80% at 50% 0%, #d2dbe3 0%, transparent 70%);
+}
+
+/* ---------- base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--bg);
+  background-image: var(--ambient, var(--ambient-afternoon));
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s ease;
+}
+
+/* Redeclared on every themed element so the glow uses that element's template colors */
+body[data-daypart='morning'],
+body[data-daypart='morning'] [data-theme] { --ambient: var(--ambient-morning); }
+body[data-daypart='afternoon'],
+body[data-daypart='afternoon'] [data-theme] { --ambient: var(--ambient-afternoon); }
+body[data-daypart='evening'],
+body[data-daypart='evening'] [data-theme] { --ambient: var(--ambient-evening); }
+body[data-daypart='night'],
+body[data-daypart='night'] [data-theme] { --ambient: var(--ambient-night); }
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-style: var(--display-style);
+  font-weight: var(--display-weight);
+  line-height: 1.2;
+  margin: 0;
+  color: var(--ink);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- shared primitives ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease, background 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-quiet {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.btn-soft {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field label {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+textarea.input {
+  min-height: 140px;
+  resize: vertical;
+  font-family: var(--font-story);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.story-text {
+  font-family: var(--font-story);
+  font-size: 1.08rem;
+  line-height: 1.8;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+.error-text {
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

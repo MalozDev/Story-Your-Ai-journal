@@ -1,0 +1,150 @@
+.page {
+  width: min(100%, 1080px);
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 4rem;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0 2rem;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-style: var(--display-style);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.signIn {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.hero {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  padding-bottom: 4rem;
+}
+
+@media (min-width: 860px) {
+  .hero {
+    grid-template-columns: 1.1fr 0.9fr;
+    min-height: 70vh;
+  }
+}
+
+.heroText {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.heroText h1 {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  line-height: 1.08;
+}
+
+.lede {
+  font-family: var(--font-story);
+  font-size: 1.2rem;
+  color: var(--ink-soft);
+  max-width: 34ch;
+}
+
+.cta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.ctaNote {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.heroImage {
+  position: relative;
+  margin: 0;
+}
+
+.heroImage img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: calc(var(--radius) * 1.5);
+  box-shadow: var(--shadow);
+}
+
+.quote {
+  position: absolute;
+  left: -1rem;
+  bottom: 1.5rem;
+  max-width: 280px;
+  padding: 1rem 1.2rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.quote p {
+  font-family: var(--font-display);
+  font-style: var(--display-style);
+  font-size: 1.1rem;
+}
+
+.features {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  padding-bottom: 4rem;
+}
+
+.feature {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.feature svg {
+  color: var(--accent);
+}
+
+.feature h2 {
+  font-size: 1.25rem;
+}
+
+.feature p {
+  color: var(--ink-soft);
+}
+
+.demo video {
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: var(--bg-deep);
+}
+
+.closing {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  padding: 5rem 0 1rem;
+}
+
+.closing h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.closing p {
+  color: var(--ink-soft);
+  font-family: var(--font-story);
+  margin-bottom: 0.75rem;
+}
