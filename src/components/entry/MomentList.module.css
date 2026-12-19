@@ -1,0 +1,47 @@
+.list {
+  display: grid;
+  gap: 1rem;
+}
+
+.group {
+  display: grid;
+  gap: 0.75rem;
+  position: relative;
+  padding-left: 1rem;
+  border-left: 2px solid var(--line);
+}
+
+.year {
+  font-size: 1.5rem;
+  margin-left: -1rem;
+  padding-left: 1rem;
+  position: relative;
+}
+
+.year::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 0.55em;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.year a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--ink-soft);
+  font-family: var(--font-story);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+}

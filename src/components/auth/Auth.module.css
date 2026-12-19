@@ -1,0 +1,137 @@
+.page {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 1.5rem 1rem;
+  background-color: var(--bg);
+  background-image: var(--ambient, var(--ambient-morning));
+  transition: background-color 0.4s ease;
+}
+
+.card {
+  width: min(100%, 440px);
+  display: grid;
+  gap: 1.1rem;
+  padding: 2rem 1.5rem;
+}
+
+@media (min-width: 520px) {
+  .card {
+    padding: 2.5rem 2.25rem;
+  }
+}
+
+.logo {
+  justify-self: start;
+  font-family: var(--font-display);
+  font-style: var(--display-style);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.heading {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.heading h1 {
+  font-size: 2rem;
+}
+
+.heading p {
+  color: var(--ink-soft);
+  font-family: var(--font-story);
+}
+
+.genders {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.genders legend {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-bottom: 0.35rem;
+}
+
+.genderOptions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+/* Each option is painted in its own template so you see the feel before choosing */
+.gender {
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem 0.6rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.gender:hover {
+  transform: translateY(-1px);
+}
+
+.gender input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gender[data-active='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.gender:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.swatches {
+  display: flex;
+  gap: 3px;
+}
+
+.swatches i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgb(0 0 0 / 8%);
+}
+
+.genderLabel {
+  font-weight: 500;
+  font-size: 0.9rem;
+  line-height: 1.2;
+}
+
+.genderTheme {
+  font-family: var(--font-display);
+  font-style: var(--display-style);
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.hint {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.switch {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}

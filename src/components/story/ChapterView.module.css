@@ -1,0 +1,72 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.toolbar :global(.btn) {
+  min-height: 40px;
+  font-size: 0.9rem;
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.locked {
+  margin-bottom: 1rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.narrative {
+  padding: 1.75rem 1.5rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 1.12rem;
+}
+
+.narrative::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  line-height: 0.9;
+  padding: 0.25rem 0.5rem 0 0;
+  color: var(--accent);
+}
+
+.editor {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.textarea {
+  min-height: 60vh;
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.pending {
+  padding: 2rem 1rem;
+  text-align: center;
+  font-family: var(--font-story);
+  color: var(--ink-soft);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+}
+
+.momentsTitle {
+  margin: 2.5rem 0 1rem;
+  font-size: 1.3rem;
+}
