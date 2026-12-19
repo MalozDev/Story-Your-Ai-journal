@@ -7,6 +7,7 @@ import PageHeader from '@/components/shell/PageHeader';
 import { GENDERS, THEMES } from '@/lib/themes';
 import { saveSettings } from '@/server/actions/settings';
 import { logoutUser } from '@/server/actions/auth';
+import AppSettings from './AppSettings';
 import styles from './Settings.module.css';
 
 const STYLES = [
@@ -133,6 +134,10 @@ export default function Settings({ user, progress, aiOn }) {
           {status === 'saving' ? 'Saving…' : status === 'saved' ? 'Saved' : 'Save changes'}
         </button>
       </form>
+
+      <div className={styles.app}>
+        <AppSettings reminders={user.reminders} />
+      </div>
 
       <section className={styles.footer}>
         <p className={styles.engine} data-on={aiOn}>

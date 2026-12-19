@@ -44,6 +44,37 @@ The background also shifts with the time of day (morning, afternoon, evening, ni
   browsers without speech recognition (such as Firefox), the recording is still
   attached, and Story asks for a short note about it instead.
 
+## Install as an app and notifications
+
+Story is a Progressive Web App: it installs to the home screen (Android, iPhone,
+Windows, macOS, ChromeOS), opens full screen, and shows an offline page when there
+is no connection.
+
+- **Install:** Chrome, Edge and Android show *Install Story* in **Me**. On iPhone
+  and iPad: Safari, then **Share**, then **Add to Home Screen**.
+- **Daily reminders** (Web Push, free): turned on from **Me** or the prompt on Today.
+  - Morning: today's question, at the user's chosen hour.
+  - Evening check-in: *Report my day*, skipped if they already wrote that day.
+  - Times follow each person's own time zone, and each reminder is sent at most once a day.
+- On iPhone, notifications work once Story is added to the home screen (iOS 16.4+).
+
+How it works:
+
+| Piece | File |
+| --- | --- |
+| Manifest | `src/app/manifest.js` |
+| Icons (generated at build) | `src/app/icons/[variant]/route.jsx`, `src/app/apple-icon.jsx` |
+| Service worker (push, offline page, static asset cache; never caches journal pages) | `public/sw.js` |
+| Install and push hooks | `src/components/pwa/` |
+| Subscriptions (`pushSubscriptions` collection) and sending | `src/server/db/push.js`, `src/server/push.js` |
+| Who is due a reminder this hour | `src/server/reminders.js` |
+| Hourly trigger | `GET /api/cron/reminders` with `Authorization: Bearer CRON_SECRET` |
+
+The hourly trigger runs from **GitHub Actions** (`.github/workflows/reminders.yml`),
+which is free and works on any Vercel plan. Add two repository secrets:
+`STORY_URL` (your deployed URL) and `CRON_SECRET` (same value as in Vercel). On
+Vercel Pro you can use a Vercel Cron instead: it sends the same header automatically.
+
 ## Getting started
 
 ```bash
@@ -70,6 +101,9 @@ npm run dev                  # http://localhost:3000
 | `AUTH_TRUST_HOST`   | `true` when self-hosting with `next start` (Vercel sets this automatically) |
 | `CLOUDINARY_URL`    | `cloudinary://<api_key>:<api_secret>@<cloud_name>` from the Cloudinary dashboard |
 | `ANTHROPIC_API_KEY` | Claude API key for the story engine (optional, see below)                   |
+| `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | Web Push keys: `npx web-push generate-vapid-keys` |
+| `VAPID_SUBJECT`     | Contact for push services, a `mailto:` or `https:` URL (optional)          |
+| `CRON_SECRET`       | Protects `/api/cron/reminders`: `openssl rand -base64 32`                   |
 
 The Cloudinary cloud name is read from `CLOUDINARY_URL` and is the only part
 exposed to the browser.
@@ -129,6 +163,7 @@ src/
 - `moments`: every entry (`daily`, `moment`, `report`, `dream`, `timetravel`) with text, photos, audio and the engine's analysis
 - `chapters`: title, year span, narrative, `locked` and `stale` flags
 - `dailyQuestions`: one document per user per day
+- `pushSubscriptions`: one document per device that turned on reminders
 
 ## Deploying to Vercel
 

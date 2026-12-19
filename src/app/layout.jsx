@@ -1,7 +1,8 @@
 import { cookies } from 'next/headers';
 import Providers from '@/components/providers/Providers';
 import Daypart from '@/components/shell/Daypart';
-import { DEFAULT_THEME, THEME_COOKIE, isTheme } from '@/lib/themes';
+import PwaRegister from '@/components/pwa/PwaRegister';
+import { DEFAULT_THEME, THEMES, THEME_COOKIE, isTheme } from '@/lib/themes';
 import '@/styles/globals.css';
 
 export const metadata = {
@@ -11,17 +12,28 @@ export const metadata = {
   },
   description:
     'A journal that asks you a few good questions every day and slowly writes the story of your whole life, in your own voice.',
+  applicationName: 'Story',
+  appleWebApp: { capable: true, title: 'Story', statusBarStyle: 'default' },
+  formatDetection: { telephone: false },
 };
 
-export const viewport = {
-  width: 'device-width',
-  initialScale: 1,
-  viewportFit: 'cover',
-};
+async function currentTheme() {
+  const value = (await cookies()).get(THEME_COOKIE)?.value;
+  return isTheme(value) ? value : DEFAULT_THEME;
+}
+
+// The browser bar and installed-app title bar take the colour of the chosen template
+export async function generateViewport() {
+  return {
+    width: 'device-width',
+    initialScale: 1,
+    viewportFit: 'cover',
+    themeColor: THEMES[await currentTheme()].swatches[0],
+  };
+}
 
 export default async function RootLayout({ children }) {
-  const cookieTheme = (await cookies()).get(THEME_COOKIE)?.value;
-  const theme = isTheme(cookieTheme) ? cookieTheme : DEFAULT_THEME;
+  const theme = await currentTheme();
 
   return (
     <html lang='en' data-theme={theme} suppressHydrationWarning>
@@ -35,6 +47,7 @@ export default async function RootLayout({ children }) {
       </head>
       <body>
         <Daypart />
+        <PwaRegister />
         <Providers>{children}</Providers>
       </body>
     </html>

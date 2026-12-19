@@ -81,3 +81,12 @@ export const conversationSchema = z.object({
     .min(1)
     .max(60),
 });
+
+const reminderSetting = z.object({ on: z.boolean(), hour: z.number().int().min(0).max(23) });
+export const remindersSchema = z.object({ morning: reminderSetting, evening: reminderSetting });
+
+export const pushSubscriptionSchema = z.object({
+  endpoint: z.url().max(1000),
+  expirationTime: z.number().nullable().optional(),
+  keys: z.object({ p256dh: z.string().min(1).max(200), auth: z.string().min(1).max(100) }),
+});
