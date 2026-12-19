@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Check, Flame, History, MoonStar, RefreshCw, Sunset } from 'lucide-react';
 import MomentComposer from '@/components/entry/MomentComposer';
 import { swapQuestion } from '@/server/actions/moments';
+import ReminderNudge from './ReminderNudge';
 import styles from './TodayView.module.css';
 
 const KIND_LABEL = { today: 'About today', gap: 'From your past', thread: 'Following a thread' };
@@ -55,6 +56,8 @@ export default function TodayView({ name, dateLabel, greeting, evening, morning,
           </span>
         )}
       </div>
+
+      <ReminderNudge />
 
       <section className={styles.questions} aria-label='Today’s questions'>
         {questions.map((q, i) => (

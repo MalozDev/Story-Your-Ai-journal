@@ -1,6 +1,7 @@
 import 'server-only';
 import { ObjectId } from 'mongodb';
 import { getDb } from './mongodb';
+import { normalizeReminders } from '@/lib/reminders';
 
 let indexesReady;
 
@@ -25,6 +26,7 @@ export function toPublicUser(user) {
     birthYear: user.birthYear ?? null,
     questionStyle: user.questionStyle ?? 'gentle',
     timezone: user.timezone ?? 'UTC',
+    reminders: normalizeReminders(user.reminders),
     onboarded: Boolean(user.onboarded),
     createdAt: user.createdAt?.toISOString() ?? null,
   };

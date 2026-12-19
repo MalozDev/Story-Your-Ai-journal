@@ -1,0 +1,28 @@
+# Sends daily reminder notifications. Runs every hour; the app decides which
+# users are due based on each person's chosen time and time zone.
+#
+# Setup (GitHub → Settings → Secrets and variables → Actions):
+#   STORY_URL    your deployed URL, e.g. https://story.example.com
+#   CRON_SECRET  the same value as CRON_SECRET in Vercel
+name: Reminders
+
+on:
+  schedule:
+    - cron: '2 * * * *'
+  workflow_dispatch:
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Send due reminders
+        env:
+          STORY_URL: ${{ secrets.STORY_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$STORY_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "STORY_URL or CRON_SECRET is not set; skipping."
+            exit 0
+          fi
+          curl --fail-with-body -sS -H "Authorization: Bearer $CRON_SECRET" "$STORY_URL/api/cron/reminders"

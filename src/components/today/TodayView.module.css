@@ -159,3 +159,45 @@
     align-self: center;
   }
 }
+
+.nudge {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 0.9rem 0.9rem 1.1rem;
+  border-radius: var(--radius);
+  background: var(--second-soft);
+}
+
+.nudge > svg {
+  color: var(--second);
+}
+
+.nudge strong {
+  display: block;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.nudge span {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.nudge :global(.btn) {
+  min-height: 36px;
+  padding: 0 1rem;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}

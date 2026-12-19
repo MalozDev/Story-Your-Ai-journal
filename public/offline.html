@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Offline · Story</title>
+    <style>
+      :root { color-scheme: light; }
+      body {
+        margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 2rem;
+        background: radial-gradient(circle at 50% 0%, #f6e3c9, #f7f3ea 60%);
+        color: #2b2520; font-family: Georgia, 'Times New Roman', serif; text-align: center;
+      }
+      main { max-width: 26rem; }
+      h1 { font-size: 2rem; font-weight: 600; margin: 1rem 0 0.5rem; }
+      p { color: #6b5e52; line-height: 1.6; }
+      button {
+        margin-top: 1.25rem; padding: 0.8rem 1.6rem; border: 0; border-radius: 999px;
+        background: #b5793b; color: #fff; font: 600 1rem system-ui, sans-serif; cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/icons/192" alt="" width="72" height="72" style="border-radius: 18px" />
+      <h1>You're offline</h1>
+      <p>Your story is safe. Story will be right here when you're back online.</p>
+      <button onclick="location.reload()">Try again</button>
+    </main>
+  </body>
+</html>
